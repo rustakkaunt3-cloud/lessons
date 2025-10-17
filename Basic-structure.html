@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main | Урок 1 / Базова структура</title>
+    <!-- Інші метадані, посилання на CSS тощо -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./######.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; 
+        }
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 5px 5px;
+            z-index: 1000;
+        }
+        h1 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 1);
+            background-color: #00000075;
+            padding: 5px 10px;
+        }
+        .header-table.visible {
+            display: table;
+        }
+        .header-table{
+            font-size: 16px;
+            font-weight: 600;
+            margin: 3px 0px ;
+            color: #fff;
+            text-shadow: 0 0 1px rgba(0, 0, 0, 1);
+            padding: 5px 5px;
+            background-color: #00000055;
+            display: none;
+        }
+        #hover-table {
+            background-color: #00000055;
+        }
+        #hover-table tbody tr:hover {
+            background-color: #00000025;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <!-- Контент для заголовка сторінки, наприклад, назва сайту, логотип, навігація -->
+        <h1>
+            <a href="#Main-portfolio.html"><-</a> |
+            <a href="/Colors.html">-></a> 
+            [ <a href="#" id="lesson-btn-toggle">Урок 1</a> ] /
+            <span>Базова структура</span>
+        </h1>
+        <table class="header-table" id="lesson-menu-table">
+            <tbody>
+                <tr>
+                    <td><a href="/Basic-structure.html" id="lesson-btn-1">Урок 1 / Базова структура </a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Colors.html" id="lesson-btn-2">Урок 2 / Кольори</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-1.html" id="lesson-btn-3">Урок 3 / Градієнти 1</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-2.html" id="lesson-btn-4">Урок 4 / Градієнти 2</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Image.html" id="lesson-btn-5">Урок 5 / Зображення</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Tables.html" id="lesson-btn-6">Урок 6 / Таблиці</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </header>
+    <nav>
+        <!-- Основні навігаційні посилання -->
+    </nav>
+    <main>
+        <!-- Основний зміст документа -->
+        <section>
+            <!-- Тематичне групування контенту, часто із заголовком -->
+        </section>
+        <article>
+            <!-- Самостійний вміст, наприклад, допис у блозі або новинна стаття -->
+        </article>
+        <aside>
+            <!-- Контент, що опосередковано пов’язаний з основним контентом, наприклад, бічна панель, реклама -->
+        </aside>
+    </main>
+    <footer>
+        <!-- Вміст футера, наприклад, авторські права, контактна інформація, пов'язані посилання -->
+    </footer>
+    <script>
+        // 1. Отримуємо елементи DOM
+        const menuButton = document.getElementById('lesson-btn-toggle');
+        const menuTable = document.getElementById('lesson-menu-table');
+        const storageKey = 'lessonMenuState';
+        // 2. Функція для збереження стану меню
+        function saveMenuState() {
+            const isVisible = menuTable.classList.contains('visible');
+            localStorage.setItem(storageKey, isVisible ? 'open' : 'closed');
+        }
+        // 3. Функція для завантаження стану меню при завантаженні сторінки
+        function loadMenuState() {
+            const savedState = localStorage.getItem(storageKey);
+            // Відкриваємо, лише якщо стан точно 'open'
+            if (savedState === 'open') {
+                menuTable.classList.add('visible');
+            } 
+            // Інакше (closed або null) залишаємо закритим (display: none)
+        }
+        // 4. Функція для перемикання видимості (Toggle)
+        function toggleMenu(event) {
+            event.preventDefault(); 
+            // Перемикаємо видимість
+            menuTable.classList.toggle('visible');
+            // ЗБЕРІГАЄМО НОВИЙ СТАН ПІСЛЯ ПЕРЕМИКАННЯ
+            saveMenuState(); 
+        }
+        // 5. Ініціалізація та обробники подій
+        // ЗАВАНТАЖУЄМО СТАН ПРИ СТАРТІ
+        loadMenuState(); 
+        // ОБРОБНИК ДЛЯ КНОПКИ TOGGLE: ТІЛЬКИ ВІН ВІДКРИВАЄ/ЗАКРИВАЄ МЕНЮ
+        menuButton.addEventListener('click', toggleMenu);
+        // ЗАКРИТТЯ ПРИ КЛІКУ НА ПОСИЛАННЯ (ПЕРЕХОДІ)
+        menuTable.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                // ПЕРЕД ПЕРЕХОДОМ НА ІНШУ СТОРІНКУ ЗБЕРІГАЄМО СТАН ЯК 'CLOSED'
+                localStorage.setItem(storageKey, 'closed'); 
+            });
+        });
+    </script>
+    <!-- Інші метадані, посилання на скрипти тощо -->
+    <script src="./######.js"></script>
+</body>
+</html>

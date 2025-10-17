@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main | Урок 5 / Зображення</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; 
+        }
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 5px 5px;
+            z-index: 1000;
+        }
+        h1 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 1);
+            background-color: #00000075;
+            padding: 5px 10px;
+        }
+        .main-content {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .image-section {
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            color: #fff;
+            
+            background-image: url('https://images.pexels.com/photos/2246476/pexels-photo-2246476.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=2160&w=3840');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+        .section-content {
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4); 
+            backdrop-filter: blur(5px);
+            z-index: 2;
+        }
+        .section-content h2 {
+            font-size: 4em;
+            font-weight: 300;
+            margin: 0 0 5px;
+            line-height: 1;
+        }
+        .section-content p {
+            font-size: 1.4em;
+            font-weight: 400;
+            margin: 0;
+        }
+        #grayscale {
+            filter: grayscale(100%);
+        }
+        #sepia {
+            filter: sepia(90%) contrast(110%);
+        }
+        #blur {
+            filter: blur(4px);
+        }
+        #blur .section-content {
+            background: rgba(255, 255, 255, 0.5);
+            color: #111;
+        }
+        #brightness-saturation {
+            filter: brightness(150%) saturate(200%);
+        }
+        #brightness-saturation .section-content {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        #parallax-image {
+            background-image: url('https://picsum.photos/seed/abstract/3840/2160');
+            filter: hue-rotate(90deg) contrast(150%);
+        }
+        #complex-filter {
+            filter: invert(100%) hue-rotate(180deg) opacity(0.8);
+        }
+        .header-table{
+            font-size: 16px;
+            font-weight: 600;
+            margin: 3px 0px ;
+            color: #fff;
+            text-shadow: 0 0 1px rgba(0, 0, 0, 1);
+            padding: 5px 5px;
+            background-color: #00000055;
+        }
+        #hover-table {
+            background-color: #00000055;
+        }
+        #hover-table tbody tr:hover {
+            background-color: #00000025;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body> 
+    <header class="site-header">
+        <h1>
+            <a href="/Gradients-2.html"><-</a> |
+            <a href="/Tables.html">-></a> 
+            [ <a href="#" id="lesson-btn-5">Урок 5</a> ] /
+            <span>Зображення</span>
+        </h1>
+        <table class="header-table">
+            <tbody>
+                <tr>
+                    <td><a href="/Basic-structure.html" id="lesson-btn-1">Урок 1 / Базова структура </a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Colors.html" id="lesson-btn-2">Урок 2 / Кольори</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-1.html" id="lesson-btn-3">Урок 3 / Градієнти 1</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-2.html" id="lesson-btn-4">Урок 4 / Градієнти 2</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Image.html" id="lesson-btn-5">Урок 5 / Зображення</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Tables.html" id="lesson-btn-6">Урок 6 / Таблиці</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </header>
+    <main class="main-content">
+        <section id="grayscale" class="image-section">
+            <div class="section-content">
+                <h2>ВІДТІНКИ СІРОГО</h2>
+                <p>Ефект монохрому</p>
+            </div>
+        </section>
+        <section id="sepia" class="image-section">
+            <div class="section-content">
+                <h2>СЕПІЯ</h2>
+                <p>Ефект старовинної фотографії</p>
+            </div>
+        </section>
+        <section id="blur" class="image-section">
+            <div class="section-content">
+                <h2>РОЗМИТТЯ</h2>
+                <p>Фокус на тексті</p>
+            </div>
+        </section>
+        <section id="brightness-saturation" class="image-section">
+            <div class="section-content">
+                <h2>НАСИЧЕНІСТЬ</h2>
+                <p>Перенасичений колір</p>
+            </div>
+        </section>
+        <section id="parallax-image" class="image-section">
+            <div class="section-content">
+                <h2>ПАРАЛАКС</h2>
+                <p>Змінений тон</p>
+            </div>
+        </section>
+        <section id="complex-filter" class="image-section">
+            <div class="section-content">
+                <h2>КОМПЛЕКС</h2>
+                <p>Інверсія + Зміна тону</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
