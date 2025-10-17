@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main | Урок 4 / Градієнти 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; 
+        }
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 5px 5px;
+            z-index: 1000;
+        }
+        h1 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 1);
+            background-color: #00000075;
+            padding: 5px 10px;
+        }
+        .main-content {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .gradient-section {
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            color: #fff;
+        }
+        .section-content {
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+        .section-content h2 {
+            font-size: 4em;
+            font-weight: 300;
+            margin: 0 0 5px;
+            line-height: 1;
+        }
+        .section-content p {
+            font-size: 1.4em;
+            font-weight: 400;
+            margin: 0;
+        }
+        #linear-vertical {
+            background: linear-gradient(to right, #FFC371 0%, #FFC371 33%, #FF5F6D 33%, #FF5F6D 66%, #333333 66%, #333333 100%);
+            color: #fff;
+        }
+        #linear-vertical .section-content {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        #linear-diagonal {
+            background: radial-gradient(circle, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+            color: #fff;
+        }
+        #radial-center {
+            background: conic-gradient(from 45deg, #1fa2ff, #12d8fa, #a6ffcb);
+            color: #111;
+        }
+        #radial-center .section-content {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        #radial-corner {
+            background: repeating-linear-gradient(45deg, #ff9a9e, #ff9a9e 10px, #fecfef 10px, #fecfef 20px);
+            color: #111;
+        }
+        #radial-corner .section-content {
+            background: rgba(255, 255, 255, 0.7);
+        }
+        #linear-multiple {
+            background: linear-gradient(to top right, #ff4e50, #fc913a, #f9d423);
+            color: #fff;
+        }
+        #conic {
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            color: #fff;
+        }
+        .header-table{
+            font-size: 16px;
+            font-weight: 600;
+            margin: 3px 0px ;
+            color: #fff;
+            text-shadow: 0 0 1px rgba(0, 0, 0, 1);
+            padding: 5px 5px;
+            background-color: #00000055;
+        }
+        #hover-table {
+            background-color: #00000055;
+        }
+        #hover-table tbody tr:hover {
+            background-color: #00000025;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body> 
+    <header class="site-header">
+        <h1>
+            <a href="/Gradients-1.html"><-</a> |
+            <a href="/Image.html">-></a> 
+            [ <a href="#" id="lesson-btn-4">Урок 4</a> ] /
+            <span>Градієнти 2</span>
+        </h1>
+        <table class="header-table">
+            <tbody>
+                <tr>
+                    <td><a href="/Basic-structure.html" id="lesson-btn-1">Урок 1 / Базова структура </a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Colors.html" id="lesson-btn-2">Урок 2 / Кольори</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-1.html" id="lesson-btn-3">Урок 3 / Градієнти 1</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Gradients-2.html" id="lesson-btn-4">Урок 4 / Градієнти 2</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Image.html" id="lesson-btn-5">Урок 5 / Зображення</a></td>
+                </tr>
+                <tr>
+                    <td><a href="/Tables.html" id="lesson-btn-6">Урок 6 / Таблиці</a></td>
+                </tr>
+            </thead>
+        </table>
+    </header>
+    <main class="main-content">
+        <section id="linear-vertical" class="gradient-section">
+            <div class="section-content">
+                <h2>ЖОРСТКИЙ ПЕРЕХІД</h2>
+                <p>Смугастий Лінійний</p>
+            </div>
+        </section>
+        
+        <section id="linear-diagonal" class="gradient-section">
+            <div class="section-content">
+                <h2>РАДІАЛЬНИЙ</h2>
+                <p>Контрольовані точки кольору</p>
+            </div>
+        </section>
+        
+        <section id="radial-center" class="gradient-section">
+            <div class="section-content">
+                <h2>КОНІЧНИЙ</h2>
+                <p>Круговий градієнт</p>
+            </div>
+        </section>
+        
+        <section id="radial-corner" class="gradient-section">
+            <div class="section-content">
+                <h2>ПОВТОРЕННЯ</h2>
+                <p>Регулярні смуги</p>
+            </div>
+        </section>
+        
+        <section id="linear-multiple" class="gradient-section">
+            <div class="section-content">
+                <h2>НАСИЧЕНІСТЬ</h2>
+                <p>Яскравий діагональний перехід</p>
+            </div>
+        </section>
+        
+        <section id="conic" class="gradient-section">
+            <div class="section-content">
+                <h2>НІЧНИЙ НЕБОСХИЛ</h2>
+                <p>Еліптичний градієнт</p>
+            </div>
+        </section>
+        
+        <article style="display: none;"></article>
+        <aside style="display: none;"></aside>
+        <footer></footer>
+
+    </main>
+</body>
+</html>
